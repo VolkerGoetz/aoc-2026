@@ -1,21 +1,22 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
-    }
+    fun List<String>.calculate(selector: (List<Pair<Int, Int>>).() -> List<Pair<Int, Int>>) =
+        map { s -> s.toInt() }
+            .groupingBy { it }
+            .eachCount()
+            .toList()
+            .sortedBy { (_, count) -> count }
+            .selector()
+            .map { it.first }
+            .reduce { a, b -> a * b }
+            .also { it.println() }
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+    fun part1(input: List<String>) = input.calculate { takeLast(3) }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    fun part2(input: List<String>) = input.calculate { take(3) }
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    check(part1(readInput("Day01.test")) == 186276)
+    check(part1(readInput("Day01")) == 236505828)
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+    check(part2(readInput("Day01.test")) == 193050)
+    check(part2(readInput("Day01")) == 275757876)
 }
