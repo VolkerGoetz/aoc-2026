@@ -20,3 +20,10 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
  */
 fun Any?.println() = println(this)
 
+fun String.replaceCharAt(index: Int, char: Char) =
+    when {
+        index in 0..lastIndex -> substring(0, index) + char + substring(index + 1)
+        else -> throw IllegalArgumentException("Index $index is out of bounds")
+    }
+
+fun Int.ceilDiv(other: Int): Int = this / other + if (this.rem(other) == 0) 0 else 1
